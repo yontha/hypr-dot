@@ -20,13 +20,18 @@ pacman -Qq tlp >/dev/null 2>&1 || pkgs+=(power-profiles-daemon)
 
 echo "==> Paketler kuruluyor"
 sudo pacman -Syu --needed "${pkgs[@]}"
-sudo systemctl enable --now NetworkManager
+# başka bir ağ yöneticisi çalışıyorsa bağlantını bozmamak için dokunma
+if systemctl is-active --quiet systemd-networkd || systemctl is-active --quiet iwd; then
+    echo "    Başka bir ağ servisi çalışıyor, NetworkManager etkinleştirilmedi."
+else
+    sudo systemctl enable --now NetworkManager
+fi
 if pacman -Qq power-profiles-daemon >/dev/null 2>&1; then
     sudo systemctl enable --now power-profiles-daemon
 fi
 
 echo "==> Eski ayarlar yedekleniyor"
-for d in hypr quickshell; do
+for d in hypr quickshell kitty; do
     if [ -d "$config/$d" ]; then
         cp -a "$config/$d" "$config/$d.bak-$stamp"
         echo "    $config/$d.bak-$stamp"
@@ -34,9 +39,11 @@ for d in hypr quickshell; do
 done
 
 echo "==> Ayarlar kopyalanıyor"
-mkdir -p "$config/hypr" "$config/quickshell"
-cp -r "$repo/hypr/." "$config/hypr/"
-cp -r "$repo/quickshell/." "$config/quickshell/"
+mkdir -p "$config/hypr" "$config/quickshell" "$config/kitty"
+cp -R "$repo/hypr/." "$config/hypr/"
+cp -R "$repo/quickshell/." "$config/quickshell/"
+cp -R "$repo/kitty/." "$config/kitty/"
+ln -sfn "$config/kitty/theme-dark.conf" "$config/kitty/current-theme.conf"
 chmod +x "$config/quickshell/scripts/"*.sh
 
 echo "==> Duvar kağıtları kopyalanıyor"

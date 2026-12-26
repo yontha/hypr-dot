@@ -20,7 +20,7 @@ cd hypr-dot
 bash install.sh
 ```
 
-Betik paketleri kurar (sistemi de günceller), eski `hypr` ve `quickshell` ayarlarını tarihli klasöre yedekler, ayarları ve duvar kağıtlarını kopyalar.
+Betik paketleri kurar (sistemi de günceller), eski `hypr`, `quickshell` ve `kitty` ayarlarını tarihli klasöre yedekler, ayarları ve duvar kağıtlarını kopyalar.
 
 ## Duvar kağıtları
 
@@ -63,6 +63,7 @@ Kurulumda `~/wallpapers/` içine kopyalanırlar. Koyu tema `36.png`, açık tema
 ```
 hypr/         hyprland.lua, hypridle.conf, hyprlock.conf
 quickshell/   shell.qml, scripts/
+kitty/        kitty.conf, koyu ve açık tema
 wallpapers/   duvar kağıtları
 install.sh    kurulum betiği
 ```
