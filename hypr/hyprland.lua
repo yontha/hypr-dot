@@ -49,7 +49,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("foot --server")
     hl.exec_cmd([[sh -c '"$HOME/.config/quickshell/scripts/hypr-style.sh"']])
     -- Şifre isteyen grafik uygulamalar (Dolphin disk bağlama vb.) için polkit ajanı
-    hl.exec_cmd("/usr/lib/hyprpolkitagent/hyprpolkitagent")
+    hl.exec_cmd([[sh -c 'for p in /usr/lib/hyprpolkitagent/hyprpolkitagent /usr/libexec/hyprpolkitagent /usr/libexec/hyprpolkitagent/hyprpolkitagent; do [ -x "$p" ] && exec "$p"; done; systemctl --user start hyprpolkitagent']])
     -- Boşta kalınca kilitle / uyut (ayarlar ~/.config/hypr/hypridle.conf içinde)
     hl.exec_cmd("hypridle")
     -- nm-applet tray'e Quickshell hazır olduktan sonra kaydolmalı, o yüzden kısa bekleme

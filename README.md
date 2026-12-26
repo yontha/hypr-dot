@@ -12,7 +12,11 @@ Sade, köşeli ve koyu/açık temalı bir Hyprland masaüstü. Üst bar ve panel
 
 ## Kurulum
 
-Arch tabanlı bir dağıtım ve Lua config destekleyen Hyprland (0.55+) gerekir.
+| Dağıtım | Hyprland kaynağı |
+| --- | --- |
+| Arch tabanlı | Resmi depo |
+| Fedora | `nett00n/hyprland` COPR (üçüncü taraf) |
+| Debian 13+ | Trixie'de `trixie-backports` |
 
 ```sh
 git clone --depth 1 https://github.com/yontha/hypr-dot.git
@@ -20,7 +24,11 @@ cd hypr-dot
 bash install.sh
 ```
 
-Betik paketleri kurar (sistemi de günceller), eski `hypr`, `quickshell` ve `kitty` ayarlarını tarihli klasöre yedekler, ayarları ve duvar kağıtlarını kopyalar.
+Betik paketleri kurar (Arch ve Fedora'da sistemi de günceller), Quickshell'in en son sürümünü derler, eski `hypr`, `quickshell` ve `kitty` ayarlarını yedekleyip yenilerini kopyalar. Fedora ve Debian'da `awww` da derlenir ve yazı tipi indirilir.
+
+> Fedora ve Debian kurulumu henüz gerçek sistemde denenmedi.
+
+Qt güncellendikten sonra Quickshell açılmazsa `bash install.sh` komutunu tekrar çalıştır. `yazi` yalnızca Arch'ta otomatik kurulur.
 
 ## Duvar kağıtları
 
