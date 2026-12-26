@@ -2,57 +2,31 @@
 
 Sade, köşeli ve koyu/açık temalı bir Hyprland masaüstü. Üst bar ve paneller Quickshell ile yazıldı.
 
+![Ekran görüntüsü](on.png)
+
 ## Özellikler
 
 - Quickshell bar: saat, takvim, ses, medya, güç, ekran ayarları, bildirimler, pano geçmişi, uygulama başlatıcı, duvar kağıdı seçici
 - Koyu / açık tema geçişi (duvar kağıdı, Alacritty, Kitty)
 - hyprlock ile kilit ekranı, hypridle ile 5 dk'da kilit ve 15 dk'da uyku
 
-## Gereksinimler
-
-Arch tabanlı bir dağıtım ve Lua config destekleyen Hyprland (0.55+).
-
-```sh
-sudo pacman -S --needed hyprland hyprlock hypridle hyprsunset hyprpicker hyprpolkitagent \
-  quickshell awww foot alacritty kitty dolphin breeze plasma-integration \
-  grim slurp wl-clipboard cliphist libnotify brightnessctl playerctl \
-  pipewire pipewire-pulse wireplumber libpulse power-profiles-daemon upower \
-  networkmanager network-manager-applet python ttf-jetbrains-mono-nerd \
-  btop pulsemixer yazi
-
-sudo systemctl enable --now NetworkManager power-profiles-daemon
-```
-
 ## Kurulum
 
-> Mevcut ayarlarının üzerine yazılır, önce yedek al.
+Arch tabanlı bir dağıtım ve Lua config destekleyen Hyprland (0.55+) gerekir.
 
 ```sh
-git clone https://github.com/yontha/hypr-dot.git
+git clone --depth 1 https://github.com/yontha/hypr-dot.git
 cd hypr-dot
-
-cp -r ~/.config/hypr ~/.config/hypr.bak 2>/dev/null
-cp -r ~/.config/quickshell ~/.config/quickshell.bak 2>/dev/null
-
-mkdir -p ~/.config/hypr ~/.config/quickshell ~/wallpapers
-cp -r hypr/. ~/.config/hypr/
-cp -r quickshell/. ~/.config/quickshell/
-chmod +x ~/.config/quickshell/scripts/*.sh
+bash install.sh
 ```
 
-Ardından Hyprland oturumunu yeniden başlat.
+Betik paketleri kurar (sistemi de günceller), eski `hypr` ve `quickshell` ayarlarını tarihli klasöre yedekler, ayarları ve duvar kağıtlarını kopyalar.
 
 ## Duvar kağıtları
 
-Repoda görsel yok, kendi görsellerini ekle:
+Görseller `wallpapers/` klasöründe. Çoğu **1366x768**; `3.png` (1675x939) ve `16.png` (1920x1080) farklı. Daha yüksek çözünürlüklü ekranlarda büyütüldükleri için bulanık görünebilirler.
 
-| Yol | Kullanım |
-| --- | --- |
-| `~/wallpapers/dark.png` | Koyu tema |
-| `~/wallpapers/light.png` | Açık tema |
-| `~/wallpapers/` | Seçicide listelenen görseller |
-| `~/.config/wallpapers/wallpapers-dark/` | `dark` komutu (rastgele) |
-| `~/.config/wallpapers/wallpapers-light/` | `light` komutu (rastgele) |
+Kurulumda `~/wallpapers/` içine kopyalanırlar. Koyu tema `36.png`, açık tema `3.png` ile başlar; değiştirmek için `~/wallpapers/dark.png` veya `light.png` dosyasının üzerine yaz.
 
 ## Kendine göre ayarla
 
@@ -89,4 +63,6 @@ Repoda görsel yok, kendi görsellerini ekle:
 ```
 hypr/         hyprland.lua, hypridle.conf, hyprlock.conf
 quickshell/   shell.qml, scripts/
+wallpapers/   duvar kağıtları
+install.sh    kurulum betiği
 ```
